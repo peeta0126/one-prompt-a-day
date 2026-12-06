@@ -54,7 +54,7 @@ kbd{background:#ffffff1f;border-radius:6px;padding:1px 7px;font:inherit}
     <div class="over" id="over">
       <div>
         <h2 id="ovT">고양이가 곁에 있어</h2>
-        <p id="ovP">밤하늘에서 떨어진 별 조각 7개를 모아 집으로 돌아가세요. 어둠 속 그림자는 고양이 빛 안에서 약해지고, 고양이가 하악질하면 흩어져요. 고양이 눈이 반짝이는 쪽에 별 조각이 있어요. 조심하세요, 별 조각인 척하는 그림자도 있어요. 고양이 털이 곤두서면 가짜예요!</p>
+        <p id="ovP">밤하늘에서 떨어진 별 조각 7개를 모아 집으로 돌아가세요. 어둠 속 그림자는 고양이 빛 안에서 약해지고, 고양이가 하악질하면 흩어져요. 고양이 눈이 반짝이는 쪽에 별빛이 있어요. 하지만 조심하세요, 별 조각인 척하는 그림자도 있어서 고양이 눈도 거기 끌려요. 가까이 갔을 때 고양이 털이 곤두서면 가짜예요!</p>
         <button id="go">함께 출발하기</button>
       </div>
     </div>
@@ -64,7 +64,7 @@ kbd{background:#ffffff1f;border-radius:6px;padding:1px 7px;font:inherit}
     <div><b>하악!</b><kbd>Space</kbd> 또는 버튼 — 고양이 주변 그림자를 쫓아내요 (재사용 4초)</div>
     <div><b>생선</b>주우면 고양이가 골골송을 불러 하트 하나를 채워줘요</div>
     <div><b>빛</b>고양이 곁을 떠나면 어둠이 짙어지고 그림자가 빨라져요</div>
-    <div><b>가짜 별</b>별 조각으로 위장한 그림자. 고양이 눈은 진짜만 가리키고, 가짜 곁에선 털을 세워요. 하악으로 없앨 수 있어요</div>
+    <div><b>가짜 별</b>별 조각으로 위장한 그림자. 고양이 눈도 가짜 쪽을 가리킬 수 있지만, 가까이 가면 털을 세워요. 하악으로 없앨 수 있어요</div>
   </div>
 </div>
 <script>
@@ -117,7 +117,9 @@ function doHiss(){if(state!=='play'||hissCd>0)return;hiss=.6;hissCd=4;shake=.25;
 
 function blocked(x,y,r){for(const tr of trees){if(Math.abs(tr.x-x)<80&&Math.abs(tr.y-y)<80&&Math.hypot(tr.x-x,tr.y-y)<tr.r*.55+r)return tr}return null}
 function moveBody(o,dx,dy,r){let nx=Math.max(30,Math.min(W-30,o.x+dx));if(!blocked(nx,o.y,r))o.x=nx;let ny=Math.max(30,Math.min(H-30,o.y+dy));if(!blocked(o.x,ny,r))o.y=ny}
-function nearestFrag(){let b=null,d=1e9;for(const f of frags)if(!f.got){const k=dist(f,C);if(k<d){d=k;b=f}}return b||(frags.every(f=>f.got)?HOME:null)}
+// 고양이 눈은 진짜와 가짜를 가리지 않고 가장 가까운 별빛에 끌린다 (털은 가까이서만 곤두섬)
+function nearestFrag(){const real=frags.filter(f=>!f.got);if(!real.length)return HOME;
+  let b=null,d=1e9;for(const f of real.concat(mimics.filter(m=>!m.rev))){const k=dist(f,C);if(k<d){d=k;b=f}}return b}
 
 function update(dt){
   t+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');
@@ -136,7 +138,7 @@ function update(dt){
   // 줍기
   for(const f of frags)if(!f.got&&dist(f,P)<34){f.got=true;const n=frags.filter(q=>q.got).length;updHud();
     if(n<7&&n%2===1){addMimic(500);say(`별 조각을 주웠어요! (${n}/7) …어딘가에서 그림자가 별 흉내를 내기 시작했어요.`,3.2)}
-    else say(n<7?`별 조각을 주웠어요! (${n}/7) 고양이 눈이 다음 쪽을 봐요.`:'별 조각을 모두 모았어요! 고양이가 집 쪽을 바라봐요.',3)}
+    else say(n<7?`별 조각을 주웠어요! (${n}/7) 고양이 눈이 다음 별빛을 봐요.`:'별 조각을 모두 모았어요! 고양이가 집 쪽을 바라봐요.',3)}
   for(const f of fishes)if(!f.got&&dist(f,P)<30){f.got=true;purrT=2.2;if(P.hp<3){P.hp++;say('생선을 주니 골골골… 마음이 따뜻해져요. ♥+1')}else say('생선을 주니 골골골… 고양이가 무척 행복해해요.');updHud()}
   if(frags.every(f=>f.got)&&dist(P,HOME)<60){state='win';end(true);return}
   // 그림자
