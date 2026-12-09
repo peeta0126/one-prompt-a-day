@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 조용하고 다정한 밤 동화. 무섭지만 혼자가 아님 — 그래서 고양이가 등을 돌릴 때 더 무섭다.
-   IDEA: 그림책 한 장면 — 어두운 숲, 고양이 눈빛만이 길을 비춘다.
-   PICTURE: 게임 화면 자체. 고양이 주변의 따뜻한 빛 원과 짙은 어둠. 그림자가 묻으면 빛이 차갑게 식는다.
+/* VOICE: 조용하고 다정한 밤 동화. 무섭지만 혼자가 아님 — 이제는 백 마리나.
+   IDEA: 그림책 한 장면 — 어두운 숲, 고양이 백 마리의 눈빛이 구름처럼 아이를 감싼다.
+   PICTURE: 게임 화면 자체. 고양이마다 작은 빛, 모이면 따뜻한 빛 구름. 그림자가 묻으면 분홍빛 포위망.
    COLOUR and TYPE: 보랏빛 밤 #1a1733, 달빛 #ece6ff, 고양이 눈 연두 #c9f26b, 적의 분홍 #ff6b8a. Jua + Gowun Dodum.
-   LAYOUT: 작은 제목 → 큰 게임 프레임(HUD 포함) → 조작/규칙 카드. */
+   LAYOUT: 작은 제목 → 큰 게임 프레임(HUD 포함) → 규칙 카드. */
 :root{color-scheme:dark;--bg:#120f26;--ink:#ece6ff;--dim:#a79fd0;--eye:#c9f26b;--warm:#ffcf8a;--foe:#ff6b8a;--frame:#2a2552}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#241f4a 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
@@ -49,26 +49,27 @@ kbd{background:#ffffff1f;border-radius:6px;padding:1px 7px;font:inherit}
 <body>
 <div class="wrap">
   <h1>고양이가 곁에 있어</h1>
-  <p class="sub">길 잃은 밤 숲. 무서워도 괜찮아요, 고양이가 항상 곁에 있으니까. …그 고양이가 나를 알아보는 동안은.</p>
+  <p class="sub">길 잃은 밤 숲. 무서워도 괜찮아요, 고양이 백 마리가 항상 곁에 있으니까. …그 백 마리가 나를 알아보는 동안은.</p>
   <div class="stage" id="stage">
     <canvas id="cv"></canvas>
     <div class="hud"><span id="hp">♥♥♥♥</span><span id="frag">별 조각 0 / 7</span><span class="curse" id="curse" hidden></span></div>
     <div class="msg" id="msg"></div>
-    <button class="hiss" id="hissBtn" aria-label="고양이 하악">하악!</button>
+    <button class="hiss" id="hissBtn" aria-label="고양이들 하악">하악!</button>
     <div class="over" id="over">
       <div>
         <h2 id="ovT">고양이가 곁에 있어</h2>
-        <p id="ovP">밤하늘에서 떨어진 별 조각 7개를 모아 집으로 돌아가세요. 고양이 눈은 가장 가까운 별빛을 바라보지만, 별 조각인 척하는 그림자도 있어요. 그림자에게 잡히면 몸에 그림자가 묻어, 진짜 별 3개를 모을 때까지 고양이가 나를 적으로 여겨요.</p>
-        <button id="go">함께 출발하기</button>
+        <p id="ovP">밤하늘에서 떨어진 별 조각 7개를 모아 집으로 돌아가세요. 고양이 100마리가 빛 구름처럼 곁을 지켜요. 백 쌍의 눈은 가장 가까운 별빛을 바라보지만, 별 조각인 척하는 그림자도 있어요. 그림자에게 잡히면, 진짜 별 3개를 모을 때까지 백 마리 모두 나를 적으로 여겨요.</p>
+        <button id="go">백 마리와 출발하기</button>
       </div>
     </div>
   </div>
   <div class="help">
     <div><b>움직이기</b><kbd>WASD</kbd> / <kbd>방향키</kbd>, 터치는 화면을 끌어서</div>
-    <div><b>하악!</b><kbd>Space</kbd> 또는 버튼. 고양이 주변의 그림자와 가짜 별을 쫓아내요 (재사용 4초)</div>
-    <div><b>가짜 별</b>진짜처럼 반짝이고 고양이 눈도 끌려요. 가까이 가면 고양이 털이 곤두서요. 반대로 돌고 가끔 붉게 일렁여요</div>
-    <div class="bad"><b>그림자 묻음</b>그림자에게 잡히면 고양이가 웅크렸다 덤벼들어요. 옆으로 피하고, 진짜 별 3개를 모으면 다시 알아봐요</div>
-    <div><b>생선</b>평소엔 하트 하나 회복. 그림자가 묻었을 땐 고양이를 잠시 진정시켜요</div>
+    <div><b>하악!</b><kbd>Space</kbd> 또는 버튼. 백 마리가 한꺼번에 하악질해 넓은 범위의 그림자와 가짜 별을 쫓아내요 (재사용 5초)</div>
+    <div><b>빛 구름</b>고양이마다 작은 빛이 있어요. 무리 안의 그림자는 느려지고 밀려나요</div>
+    <div><b>가짜 별</b>진짜처럼 반짝이고 고양이 눈도 끌려요. 근처 고양이들이 털을 곤두세우면 가짜예요</div>
+    <div class="bad"><b>그림자 묻음</b>백 마리가 붉은 눈으로 둘러싸고, 한두 마리씩 웅크렸다 덤벼들어요. 조준선을 보고 피하세요. 진짜 별 3개로 정화</div>
+    <div><b>생선</b>평소엔 하트 하나 회복. 그림자가 묻었을 땐 백 마리를 잠시 진정시켜요</div>
   </div>
 </div>
 <script>
@@ -76,31 +77,39 @@ kbd{background:#ffffff1f;border-radius:6px;padding:1px 7px;font:inherit}
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
 const fog=document.createElement('canvas'),fx=fog.getContext('2d');
 const $=id=>document.getElementById(id);
-const W=2600,H=2600,HOME={x:1300,y:1300},MAXHP=4,CLEANSE=3;
+const W=2600,H=2600,HOME={x:1300,y:1300},MAXHP=4,CLEANSE=3,N=100;
+const COLS=['#26203a','#3b3550','#d98a4a','#e9e1d6','#8a8296','#5b4a3e','#f0b77a','#6e6680'];
+// 빛 스프라이트: 고양이 100마리 각자의 작은 빛을 빠르게 그리기 위해 미리 만들어 둠
+function sprite(stops){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+  stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,128,128);return c}
+const HOLE=sprite([[0,'rgba(0,0,0,1)'],[.5,'rgba(0,0,0,.75)'],[1,'rgba(0,0,0,0)']]);
+const WARM=sprite([[0,'rgba(255,207,138,.045)'],[1,'rgba(255,207,138,0)']]),FOE=sprite([[0,'rgba(255,107,138,.05)'],[1,'rgba(255,107,138,0)']]);
 let vw=0,vh=0,dpr=1,scale=1;
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=stage.clientWidth;vh=stage.clientHeight;
-  cv.width=fog.width=vw*dpr;cv.height=fog.height=vh*dpr;scale=Math.max(.75,Math.min(1.15,Math.min(vw,vh)/560));}
+  cv.width=fog.width=vw*dpr;cv.height=fog.height=vh*dpr;scale=Math.max(.72,Math.min(1.1,Math.min(vw,vh)/580));}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 
 const rnd=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-let trees,frags,fishes,shadows,mimics,flowers,P,C,keys={},state='menu',t=0,hiss=0,hissCd=0,saved=false,msgT=0,spawnT=0,shake=0,joy=null,hurtT=0,purrT=0,claws=[];
+let trees,frags,fishes,shadows,mimics,flowers,cats,P,keys={},state='menu',t=0,hiss=0,hissCd=0,saved=false,msgT=0,spawnT=0,shake=0,joy=null,hurtT=0,purrT=0,claws=[],calm=0,atkT=0;
 
 function farFrom(list,min,x,y){return list.every(o=>Math.hypot(o.x-x,o.y-y)>min)}
 function spot(min,extra=[]){for(let i=0;i<500;i++){const x=rnd(120,W-120),y=rnd(120,H-120);
   if(Math.hypot(x-HOME.x,y-HOME.y)>260&&farFrom(trees,min,x,y)&&farFrom(extra,220,x,y))return{x,y}}return{x:rnd(200,W-200),y:rnd(200,H-200)}}
 function addMimic(minFromPlayer){for(let i=0;i<40;i++){const p=spot(70,frags.concat(fishes,mimics));
     if(!P||Math.hypot(p.x-P.x,p.y-P.y)>minFromPlayer){mimics.push({...p,ph:Math.random()*6,rev:0,warned:false});return}}}
+function makeCats(){cats=[];for(let i=0;i<N;i++){const a=rnd(0,7),r=45+Math.sqrt(Math.random())*150;
+  cats.push({x:P.x+Math.cos(a)*r,y:P.y+Math.sin(a)*r*.65,a,r,w:rnd(-.3,.3),s:rnd(.6,1.02),col:COLS[i%COLS.length],patch:i%3===0?COLS[(i*5+3)%COLS.length]:null,
+    tail:rnd(0,6),dir:Math.random()<.5?-1:1,blink:0,mode:'f',mt:0,lag:rnd(1.4,3),alert:0,look:0})}}
 function init(){
-  trees=[];for(let i=0;i<260;i++){const x=rnd(0,W),y=rnd(0,H);if(Math.hypot(x-HOME.x,y-HOME.y)>220)trees.push({x,y,r:rnd(22,42),s:Math.random()})}
+  trees=[];for(let i=0;i<240;i++){const x=rnd(0,W),y=rnd(0,H);if(Math.hypot(x-HOME.x,y-HOME.y)>240)trees.push({x,y,r:rnd(22,42),s:Math.random()})}
   flowers=[];for(let i=0;i<180;i++)flowers.push({x:rnd(0,W),y:rnd(0,H),c:Math.random()<.5?'#8f7fe0':'#d9c8ff'});
   P=null;frags=[];fishes=[];mimics=[];
   for(let i=0;i<7;i++){const p=spot(70,frags);frags.push({...p,got:false,ph:Math.random()*6})}
   for(let i=0;i<7;i++){const p=spot(60,fishes.concat(frags));fishes.push({...p,got:false})}
   for(let i=0;i<4;i++)addMimic(0);
   shadows=[];claws=[];
-  P={x:HOME.x,y:HOME.y+70,hp:MAXHP,dir:1,step:0,curse:0};
-  C={x:HOME.x-40,y:HOME.y+90,dir:1,look:0,tail:0,blink:0,alert:0,mode:'follow',mt:0,cd:2,vx:0,vy:0,calm:0};
-  hiss=0;hissCd=0;saved=false;t=0;spawnT=2;hurtT=0;purrT=0;updHud();
+  P={x:HOME.x,y:HOME.y+80,hp:MAXHP,dir:1,step:0,curse:0};makeCats();
+  hiss=0;hissCd=0;saved=false;t=0;spawnT=2;hurtT=0;purrT=0;calm=0;atkT=1.5;updHud();
 }
 function say(s,d=2.6){$('msg').textContent=s;$('msg').classList.add('on');msgT=d}
 function updHud(){$('hp').textContent='♥'.repeat(Math.max(0,P.hp))+'♡'.repeat(Math.max(0,MAXHP-P.hp));
@@ -117,100 +126,93 @@ stage.addEventListener('pointermove',e=>{if(joy&&e.pointerId===joy.id){joy.dx=e.
 const endJoy=e=>{if(joy&&e.pointerId===joy.id)joy=null};
 stage.addEventListener('pointerup',endJoy);stage.addEventListener('pointercancel',endJoy);
 $('hissBtn').addEventListener('click',doHiss);
-$('go').addEventListener('click',()=>{init();state='play';$('over').hidden=true;say('고양이가 꼬리를 세우고 따라와요.')});
+$('go').addEventListener('click',()=>{init();state='play';$('over').hidden=true;say('고양이 100마리가 꼬리를 세우고 따라와요.')});
 
+const hostile=()=>P.curse&&calm<=0;
 function doHiss(){if(state!=='play'||hissCd>0)return;
-  if(P.curse){hissCd=1.5;say('고양이는 그림자보다 너에게 하악거려요…',1.8);return}
-  hiss=.6;hissCd=4;shake=.25;let n=0;
-  for(const s of shadows){if(dist(s,C)<260){s.dead=true;n++}}
-  let fake=0;mimics=mimics.filter(m=>{if(dist(m,C)<260){fake++;return false}return true});
-  say(fake?`하악! 가짜 별 ${fake}개가 비명을 지르며 사라졌어요.`:n?`하악! 그림자 ${n}개가 흩어졌어요.`:'하악! …아무것도 없네? 고양이가 머쓱해해요.',2)}
+  if(P.curse){hissCd=1.5;say('백 마리 모두 그림자보다 너에게 하악거려요…',1.8);return}
+  hiss=.7;hissCd=5;shake=.3;let n=0;
+  for(const s of shadows){if(dist(s,P)<300){s.dead=true;n++}}
+  let fake=0;mimics=mimics.filter(m=>{if(dist(m,P)<300){fake++;return false}return true});
+  say(fake?`하아아악!! 가짜 별 ${fake}개가 비명을 지르며 사라졌어요.`:n?`하아아악!! 백 마리의 하악에 그림자 ${n}개가 흩어졌어요.`:'하아아악!! …아무것도 없네? 백 마리가 동시에 머쓱해해요.',2.2)}
 
 function blocked(x,y,r){for(const tr of trees){if(Math.abs(tr.x-x)<80&&Math.abs(tr.y-y)<80&&Math.hypot(tr.x-x,tr.y-y)<tr.r*.55+r)return tr}return null}
 function moveBody(o,dx,dy,r){let nx=Math.max(30,Math.min(W-30,o.x+dx));if(!blocked(nx,o.y,r))o.x=nx;let ny=Math.max(30,Math.min(H-30,o.y+dy));if(!blocked(o.x,ny,r))o.y=ny}
-// 고양이 눈은 진짜와 가짜를 가리지 않고 가장 가까운 별빛에 끌린다
+// 백 쌍의 눈은 진짜와 가짜를 가리지 않고 가장 가까운 별빛에 끌린다
 function nearestFrag(){const real=frags.filter(f=>!f.got);if(!real.length)return HOME;
-  let b=null,d=1e9;for(const f of real.concat(mimics.filter(m=>!m.rev))){const k=dist(f,C);if(k<d){d=k;b=f}}return b}
+  let b=null,d=1e9;for(const f of real.concat(mimics.filter(m=>!m.rev))){const k=dist(f,P);if(k<d){d=k;b=f}}return b}
+const nearCat=(o,r)=>{for(const c of cats)if(Math.abs(c.x-o.x)<r&&Math.abs(c.y-o.y)<r&&Math.hypot(c.x-o.x,c.y-o.y)<r)return true;return false};
 
-function curse(){const first=!P.curse;P.curse=CLEANSE;C.mode='stalk';C.cd=1.6;C.calm=0;updHud();
-  say(first?'그림자가 몸에 묻었어요! 고양이가 나를 못 알아봐요… 진짜 별 3개!':'그림자가 더 짙게 묻었어요. 다시 진짜 별 3개!',3.4)}
-function cleanse(){P.curse=0;C.mode='follow';C.cd=2;purrT=2.4;hiss=.6;updHud();say('별빛에 그림자가 씻겼어요. 고양이가 다가와 머리를 비벼요.',3.2)}
+function curse(){const first=!P.curse;P.curse=CLEANSE;calm=0;atkT=1.4;for(const c of cats)c.mode='f';updHud();
+  say(first?'그림자가 몸에 묻었어요! 백 마리가 나를 못 알아봐요… 진짜 별 3개!':'그림자가 더 짙게 묻었어요. 다시 진짜 별 3개!',3.4)}
+function cleanse(){P.curse=0;for(const c of cats)c.mode='f';purrT=2.6;hiss=.7;updHud();say('별빛에 그림자가 씻겼어요. 백 마리가 한꺼번에 몸을 비벼요.',3.2)}
 
-function updateCat(dt){
-  C.calm=Math.max(0,C.calm-dt);
-  if(!P.curse||C.calm>0){ // 평소: 곁을 지킴
-    C.mode=P.curse?'calm':'follow';
-    const target={x:P.x-P.dir*38,y:P.y+22},dc=dist(C,target);
-    if(dc>600){C.x=P.x-P.dir*40;C.y=P.y+30;say('고양이가 어느새 다시 곁에 와 있어요.')}
-    else if(dc>8){const cs=Math.min(dc*3.2,300),ax=(target.x-C.x)/dc,ay=(target.y-C.y)/dc;moveBody(C,ax*cs*dt,ay*cs*dt,6);if(Math.abs(ax)>.2)C.dir=Math.sign(ax)}
-    C.tail+=dt*(dc>8?7:2.2);return}
-  // 그림자 묻음: 여전히 곁에 붙어 있지만, 노린다
-  const dp=dist(C,P)||1;C.tail+=dt*12;C.mt+=dt;
-  if(dp>600&&C.mode!=='pounce'){C.x=P.x-P.dir*120;C.y=P.y+40;C.mode='stalk';say('따돌렸다고 생각했는데… 고양이는 늘 곁에 있어요.',2.4)}
-  if(C.mode==='stalk'||C.mode==='calm'){C.mode='stalk';C.cd-=dt;
-    const want=dp>90?150:dp<60?-60:0;moveBody(C,(P.x-C.x)/dp*want*dt,(P.y-C.y)/dp*want*dt,6);C.dir=Math.sign(P.x-C.x)||C.dir;
-    if(C.cd<=0&&dp<230){C.mode='crouch';C.mt=0;C.aim={x:P.x,y:P.y}}}
-  else if(C.mode==='crouch'){C.aim={x:C.aim.x+(P.x-C.aim.x)*dt*1.5,y:C.aim.y+(P.y-C.aim.y)*dt*1.5};
-    if(C.mt>.75){const d=dist(C,C.aim)||1;C.vx=(C.aim.x-C.x)/d*560;C.vy=(C.aim.y-C.y)/d*560;C.mode='pounce';C.mt=0;C.hit=false}}
-  else if(C.mode==='pounce'){moveBody(C,C.vx*dt,C.vy*dt,6);C.dir=Math.sign(C.vx)||C.dir;
-    if(!C.hit&&dist(C,P)<28&&hurtT<=0){C.hit=true;claws.push({x:P.x,y:P.y-8,t:.4});hurt('cat')}
-    if(C.mt>.32){C.mode='stalk';C.cd=rnd(1.8,2.8)}}
+function updateCats(dt,nf){
+  const hos=hostile();let busy=0;
+  for(const c of cats){c.tail+=dt*(hos?11:4);if(Math.random()<dt*.3)c.blink=.15;c.blink=Math.max(0,c.blink-dt);c.alert=Math.max(0,c.alert-dt*2);
+    if(c.mode==='crouch'){busy++;c.mt+=dt;c.aim.x+=(P.x-c.aim.x)*dt*1.5;c.aim.y+=(P.y-c.aim.y)*dt*1.5;c.dir=Math.sign(P.x-c.x)||c.dir;
+      if(c.mt>.75){const d=dist(c,c.aim)||1;c.vx=(c.aim.x-c.x)/d*560;c.vy=(c.aim.y-c.y)/d*560;c.mode='pounce';c.mt=0;c.hit=false}}
+    else if(c.mode==='pounce'){busy++;c.mt+=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.dir=Math.sign(c.vx)||c.dir;
+      if(!c.hit&&dist(c,P)<24&&hurtT<=0){c.hit=true;claws.push({x:P.x,y:P.y-8,t:.4});hurt('cat')}
+      if(c.mt>.3)c.mode='f'}
+    else{const ang=c.a+t*c.w,rr=hos?100+c.r*.55:c.r,tx=P.x+Math.cos(ang)*rr,ty=P.y+10+Math.sin(ang)*rr*.65,dx=tx-c.x,dy=ty-c.y,d=Math.hypot(dx,dy);
+      if(d>700){c.x=tx;c.y=ty}else if(d>4){const sp=Math.min(d*c.lag,hos?210:300);c.x+=dx/d*sp*dt;c.y+=dy/d*sp*dt;if(Math.abs(dx)>6)c.dir=Math.sign(dx)}}
+    c.look=hos?Math.atan2(P.y-c.y,P.x-c.x):nf?Math.atan2(nf.y-c.y,nf.x-c.x):0}
+  if(hos){atkT-=dt;if(atkT<=0&&busy<2){const near=cats.filter(c=>c.mode==='f'&&dist(c,P)<240);
+    if(near.length){const c=near[Math.random()*near.length|0];c.mode='crouch';c.mt=0;c.aim={x:P.x,y:P.y}}atkT=rnd(.9,1.6)}}
 }
 
 function update(dt){
   t+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');
-  hissCd=Math.max(0,hissCd-dt);hiss=Math.max(0,hiss-dt);shake=Math.max(0,shake-dt);hurtT=Math.max(0,hurtT-dt);purrT=Math.max(0,purrT-dt);
+  hissCd=Math.max(0,hissCd-dt);hiss=Math.max(0,hiss-dt);shake=Math.max(0,shake-dt);hurtT=Math.max(0,hurtT-dt);purrT=Math.max(0,purrT-dt);calm=Math.max(0,calm-dt);
   for(const c of claws)c.t-=dt;claws=claws.filter(c=>c.t>0);
   $('hissBtn').classList.toggle('cool',hissCd>0||!!P.curse);
   let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
   if(joy&&Math.hypot(joy.dx,joy.dy)>8){ix=joy.dx;iy=joy.dy}
   const m=Math.hypot(ix,iy);
   if(m>0){ix/=m;iy/=m;moveBody(P,ix*175*dt,iy*175*dt,12);P.step+=dt*10;if(ix)P.dir=Math.sign(ix)}
-  updateCat(dt);
-  if(Math.random()<dt*.4)C.blink=.15;C.blink=Math.max(0,C.blink-dt);
-  const nf=nearestFrag();C.look=P.curse&&!C.calm?Math.atan2(P.y-C.y,P.x-C.x):nf?Math.atan2(nf.y-C.y,nf.x-C.x):0;
+  const nf=nearestFrag();updateCats(dt,nf);
   // 줍기
   for(const f of frags)if(!f.got&&dist(f,P)<34){f.got=true;const n=frags.filter(q=>q.got).length;
     if(P.curse){P.curse--;updHud();if(!P.curse)cleanse();else say(`별빛이 그림자를 조금 씻어냈어요. (${CLEANSE-P.curse}/${CLEANSE})`,2.6)}
     else if(n<7&&n%2===1){addMimic(500);say(`별 조각을 주웠어요! (${n}/7) …어딘가에서 그림자가 별 흉내를 내기 시작했어요.`,3.2)}
-    else say(n<7?`별 조각을 주웠어요! (${n}/7) 고양이 눈이 다음 별빛을 봐요.`:'별 조각을 모두 모았어요! 고양이가 집 쪽을 바라봐요.',3);updHud()}
+    else say(n<7?`별 조각을 주웠어요! (${n}/7) 백 쌍의 눈이 다음 별빛을 봐요.`:'별 조각을 모두 모았어요! 백 마리가 집 쪽을 바라봐요.',3);updHud()}
   for(const f of fishes)if(!f.got&&dist(f,P)<30){f.got=true;
-    if(P.curse){C.calm=6;C.mode='calm';say('생선을 던져주자 고양이가 잠시 얌전해졌어요. (6초)',2.6)}
-    else{purrT=2.2;if(P.hp<MAXHP){P.hp++;say('생선을 주니 골골골… 마음이 따뜻해져요. ♥+1')}else say('생선을 주니 골골골… 고양이가 무척 행복해해요.')}updHud()}
+    if(P.curse){calm=6;for(const c of cats)if(c.mode==='crouch')c.mode='f';say('생선을 던져주자 백 마리가 우르르 몰려가 얌전해졌어요. (6초)',2.6)}
+    else{purrT=2.2;if(P.hp<MAXHP){P.hp++;say('생선을 나눠주니 골골골골… 백 마리 골골송에 마음이 따뜻해져요. ♥+1')}else say('생선을 나눠주니 골골골골… 백 마리가 무척 행복해해요.')}updHud()}
   if(frags.every(f=>f.got)&&dist(P,HOME)<60){state='win';end(true);return}
   // 그림자
-  const found=frags.filter(f=>f.got).length,away=dist(P,C)>150&&!P.curse;
-  spawnT-=dt*(1+found*.18+(away?1.2:0));
-  if(spawnT<=0&&shadows.length<5+found*2){spawnT=rnd(1.8,3.2);const a=rnd(0,7),r=rnd(420,560);
+  const found=frags.filter(f=>f.got).length,hos=hostile();
+  spawnT-=dt*(1+found*.2);
+  if(spawnT<=0&&shadows.length<6+found*2){spawnT=rnd(1.6,3);const a=rnd(0,7),r=rnd(440,580);
     shadows.push({x:P.x+Math.cos(a)*r,y:P.y+Math.sin(a)*r,ph:rnd(0,6),life:rnd(14,22),a:0})}
-  const lightR=P.curse?110:170;
   for(const s of shadows){s.ph+=dt;s.life-=dt;s.a=Math.min(1,s.a+dt*.8);
-    const d=dist(s,P)||1,inLight=dist(s,C)<lightR;let v=(inLight?22:58+found*7)*(away?1.5:1)*(s.fast?1.7:1)*(P.curse?.8:1);
-    if(inLight&&d>40){s.x+=(s.x-C.x)/(dist(s,C)||1)*30*dt}
+    const d=dist(s,P)||1,inLight=!hos&&nearCat(s,70);let v=(inLight?20:60+found*7)*(s.fast?1.7:1)*(hos?.8:1);
+    if(inLight&&d>40){s.x-=(P.x-s.x)/d*26*dt;s.y-=(P.y-s.y)/d*26*dt}
     s.x+=(P.x-s.x)/d*v*dt+Math.cos(s.ph*1.7)*20*dt;s.y+=(P.y-s.y)/d*v*dt+Math.sin(s.ph*1.3)*20*dt;
     if(d<26&&hurtT<=0&&s.a>.6){s.dead=true;hurt('shadow')}
     if(s.life<=0)s.dead=true}
   shadows=shadows.filter(s=>!s.dead);
-  // 가짜 별
-  C.alert=0;
-  for(const m of mimics){m.ph+=dt;const dcat=dist(m,C),dp=dist(m,P);
-    if(dcat<230&&!P.curse){C.alert=Math.max(C.alert,1-dcat/230);if(!m.warned){m.warned=true;say('고양이 털이 곤두섰어요… 저 별, 뭔가 이상해요.',2.8)}}
+  // 가짜 별: 가까이 있는 고양이들만 털을 세움
+  for(const m of mimics){m.ph+=dt;const dp=dist(m,P);
+    if(!hos)for(const c of cats)if(Math.abs(c.x-m.x)<140&&Math.abs(c.y-m.y)<140&&dist(c,m)<140)c.alert=1;
+    if(!hos&&!m.warned&&dp<260){m.warned=true;say('앞쪽 고양이들 털이 곤두섰어요… 저 별, 뭔가 이상해요.',2.8)}
     if(m.rev>0){m.rev+=dt;if(m.rev>.45){m.dead=true;shake=.2;shadows.push({x:m.x,y:m.y,ph:m.ph,life:9,a:1,fast:true});say('가짜였어요! 별이 그림자로 변해 달려들어요!',2.2)}}
     else if(dp<58)m.rev=.001}
   mimics=mimics.filter(m=>!m.dead);
 }
 function hurt(src){P.hp--;hurtT=1.1;shake=.35;
   if(P.hp<=0){
-    if(!saved&&!P.curse){saved=true;P.hp=1;hiss=.6;for(const s of shadows)if(dist(s,P)<400)s.dead=true;updHud();
-      say('고양이가 앞을 가로막았어요. "내가 있잖아."',3.5);return}
+    if(!saved&&!P.curse){saved=true;P.hp=1;hiss=.7;for(const s of shadows)if(dist(s,P)<450)s.dead=true;updHud();
+      say('백 마리가 몸으로 벽을 만들었어요. "우리가 있잖아."',3.5);return}
     updHud();state='lose';end(false,src);return}
-  if(src==='shadow')curse();else{updHud();say('할퀴었어요! 고양이가 나를 그림자로 보고 있어요.',2)}}
+  if(src==='shadow')curse();else{updHud();say('할퀴었어요! 백 마리가 나를 그림자로 보고 있어요.',2)}}
 function end(win,src){$('over').hidden=false;const n=frags.filter(f=>f.got).length;
   $('ovT').textContent=win?'집에 돌아왔어요':'잠깐 쉬어가요';
-  $('ovP').textContent=win?(P.curse?'문 앞에서 고양이가 털을 세웠어요. 그런데 방 안의 별빛이 그림자를 녹이자, 고양이가 천천히 다가와 손등을 핥았어요. 무슨 일이 있어도, 고양이는 항상 곁에 있었어요.':'별 조각을 창가에 놓자 방이 환해졌어요. 돌아보니 고양이는 벌써 이불 위에서 동그랗게 잠들어 있어요. 처음부터 끝까지, 고양이는 항상 곁에 있었어요.'):
-    src==='cat'?`고양이는 끝까지 곁에 있었지만, 그림자 묻은 나를 알아보지 못했어요. 눈을 뜨면 미안한 얼굴로 골골거릴 거예요. 별 조각 ${n}개.`:
-    `어둠이 너무 짙었어요. 그래도 눈을 뜨면 고양이가 얼굴을 핥고 있을 거예요. 별 조각 ${n}개를 모았어요.`;
-  $('go').textContent=win?'다시 산책하기':'고양이랑 다시 가기'}
+  $('ovP').textContent=win?(P.curse?'문 앞에서 백 마리가 털을 세웠어요. 그런데 방 안의 별빛이 그림자를 녹이자, 한 마리, 또 한 마리 다가와 손등을 핥았어요. 무슨 일이 있어도, 고양이들은 항상 곁에 있었어요.':'별 조각을 창가에 놓자 방이 환해졌어요. 이불 위가 고양이 백 마리로 가득해서 누울 자리가 없네요. 처음부터 끝까지, 고양이들은 항상 곁에 있었어요.'):
+    src==='cat'?`백 마리 모두 끝까지 곁에 있었지만, 그림자 묻은 나를 알아보지 못했어요. 눈을 뜨면 백 개의 미안한 골골송이 들릴 거예요. 별 조각 ${n}개.`:
+    `어둠이 너무 짙었어요. 그래도 눈을 뜨면 고양이 백 마리가 얼굴을 핥고 있을 거예요. 별 조각 ${n}개를 모았어요.`;
+  $('go').textContent=win?'다시 산책하기':'백 마리랑 다시 가기'}
 
 // ---------- 그리기 ----------
 function tree(x,y,r,s){ctx.fillStyle='#0a0818';ctx.beginPath();ctx.ellipse(x+6,y+r*.55,r*.9,r*.3,0,0,7);ctx.fill();
@@ -231,34 +233,33 @@ function drawPlayer(){const x=P.x,y=P.y,b=Math.sin(P.step)*2;if(hurtT>0&&Math.fl
   ctx.fillStyle=P.curse?'#a58fa8':'#f3d6c4';ctx.beginPath();ctx.arc(x,y-20,9,0,7);ctx.fill();
   ctx.fillStyle='#3a2a3f';ctx.beginPath();ctx.arc(x,y-23,9.5,Math.PI,0);ctx.fill();
   ctx.fillStyle='#1a1430';ctx.fillRect(x+P.dir*3-1,y-21,2.4,2.6)}
-function drawCat(){const hostile=P.curse&&!C.calm,crouch=C.mode==='crouch',x=C.x,y=C.y+(crouch?3:0),d=C.dir,purr=purrT>0?Math.sin(t*40)*.8:0;
-  const al=hostile?1:C.alert,eye=hostile?'#ff6b8a':'#c9f26b',arch=hostile?4:0;
-  ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(x,y+10,17,5,0,0,7);ctx.fill();
-  ctx.strokeStyle='#26203a';ctx.lineWidth=5+al*7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-d*12,y);
-  ctx.quadraticCurveTo(x-d*24,y-6+Math.sin(C.tail)*6,x-d*20+Math.sin(C.tail*.7)*5,y-22);ctx.stroke();
-  ctx.fillStyle='#26203a';ctx.beginPath();ctx.ellipse(x+purr,y-arch,15+(crouch?3:0),9+arch-(crouch?3:0),0,0,7);ctx.fill();
-  const hx=x+d*(crouch?15:12)+purr,hy=y-9+(crouch?4:0);ctx.beginPath();ctx.arc(hx,hy,8.5,0,7);ctx.fill();
-  const ear=hostile?5:0;ctx.beginPath();ctx.moveTo(hx-7,hy-3);ctx.lineTo(hx-5-ear,hy-13+ear);ctx.lineTo(hx-1,hy-6);ctx.moveTo(hx+7,hy-3);ctx.lineTo(hx+5+ear,hy-13+ear);ctx.lineTo(hx+1,hy-6);ctx.fill();
-  ctx.strokeStyle='#4a3f6b';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x+purr,y-2-arch,13,6,0,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
-  const ex=Math.cos(C.look)*1.6,ey=Math.sin(C.look)*1.3;
-  if((C.blink>0&&!hostile)||purrT>0){ctx.strokeStyle=eye;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(hx-5,hy-1);ctx.lineTo(hx-1.5,hy-1);ctx.moveTo(hx+1.5,hy-1);ctx.lineTo(hx+5,hy-1);ctx.stroke()}
-  else{ctx.shadowColor=eye;ctx.shadowBlur=hostile?14:10;ctx.fillStyle=eye;
-    ctx.beginPath();ctx.ellipse(hx-3.4+ex,hy-1+ey,2.2,hostile?2:2.6,hostile?-.4:0,0,7);ctx.ellipse(hx+3.4+ex,hy-1+ey,2.2,hostile?2:2.6,hostile?.4:0,0,7);ctx.fill();ctx.shadowBlur=0;
-    ctx.fillStyle='#10200a';ctx.fillRect(hx-3.8+ex,hy-2.6+ey,hostile?.6:.9,3.2);ctx.fillRect(hx+3+ex,hy-2.6+ey,hostile?.6:.9,3.2)}
+function drawCat(c){const hos=hostile(),crouch=c.mode==='crouch',d=c.dir,purr=purrT>0?Math.sin(t*40+c.a*9)*.8:0;
+  const al=hos?1:c.alert,eye=hos?'#ff6b8a':'#c9f26b',arch=hos?4:0,light=c.col==='#e9e1d6'||c.col==='#f0b77a';
+  ctx.save();ctx.translate(c.x,c.y+(crouch?3:0));ctx.scale(c.s,c.s);
+  ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(0,10,16,5,0,0,7);ctx.fill();
+  ctx.strokeStyle=c.col;ctx.lineWidth=5+al*5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-d*12,0);
+  ctx.quadraticCurveTo(-d*24,-6+Math.sin(c.tail)*6,-d*20+Math.sin(c.tail*.7)*5,-22);ctx.stroke();
+  ctx.fillStyle=c.col;ctx.beginPath();ctx.ellipse(purr,-arch,15+(crouch?3:0),9+arch-(crouch?3:0),0,0,7);ctx.fill();
+  if(c.patch){ctx.fillStyle=c.patch;ctx.beginPath();ctx.ellipse(purr-d*4,-arch-2,7,5,.3,0,7);ctx.fill()}
+  const hx=d*(crouch?15:12)+purr,hy=-9+(crouch?4:0),ear=hos?5:0;ctx.fillStyle=c.col;ctx.beginPath();ctx.arc(hx,hy,8.5,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(hx-7,hy-3);ctx.lineTo(hx-5-ear,hy-13+ear);ctx.lineTo(hx-1,hy-6);ctx.moveTo(hx+7,hy-3);ctx.lineTo(hx+5+ear,hy-13+ear);ctx.lineTo(hx+1,hy-6);ctx.fill();
+  const ex=Math.cos(c.look)*1.6,ey=Math.sin(c.look)*1.3;
+  if((c.blink>0&&!hos)||purrT>0){ctx.strokeStyle=light?'#3a2f4a':eye;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(hx-5,hy-1);ctx.lineTo(hx-1.5,hy-1);ctx.moveTo(hx+1.5,hy-1);ctx.lineTo(hx+5,hy-1);ctx.stroke()}
+  else{ctx.fillStyle=eye;ctx.beginPath();ctx.ellipse(hx-3.4+ex,hy-1+ey,2.3,hos?2:2.7,hos?-.4:0,0,7);ctx.ellipse(hx+3.4+ex,hy-1+ey,2.3,hos?2:2.7,hos?.4:0,0,7);ctx.fill();
+    ctx.fillStyle='#10200a';ctx.fillRect(hx-3.8+ex,hy-2.6+ey,hos?.6:.9,3.2);ctx.fillRect(hx+3+ex,hy-2.6+ey,hos?.6:.9,3.2)}
   ctx.fillStyle='#ffb3c1';ctx.beginPath();ctx.arc(hx+d*.5,hy+2.6,1.2,0,7);ctx.fill();
-  if(al>0){ctx.strokeStyle='#26203a';ctx.lineWidth=2;for(let i=-2;i<=2;i++){const bx=x+i*5;ctx.beginPath();ctx.moveTo(bx,y-8-arch);ctx.lineTo(bx+i,y-8-arch-al*7);ctx.stroke()}}
-  if(crouch||(al>0&&!hostile)){ctx.fillStyle='#ff6b8a';ctx.font=`bold ${crouch?24:20}px Jua`;ctx.fillText(crouch?'!!':'!',hx-(crouch?7:3),hy-18-Math.abs(Math.sin(t*(crouch?20:10)))*3)}
-  if(C.calm>0&&P.curse){ctx.fillStyle='#9ec7e8';ctx.font='13px Jua';ctx.fillText('냠냠',hx+10,hy-14)}
-  if(purrT>0){ctx.fillStyle='#ffcf8a';ctx.font='14px Jua';ctx.fillText('골골',hx+10,hy-14-(2.4-purrT)*10)}}
+  if(al>.3){ctx.strokeStyle=c.col;ctx.lineWidth=2;for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(i*5,-8-arch);ctx.lineTo(i*6,-8-arch-al*7);ctx.stroke()}}
+  ctx.restore();
+  if(crouch){ctx.fillStyle='#ff6b8a';ctx.font='bold 22px Jua';ctx.fillText('!!',c.x-7,c.y-22-Math.abs(Math.sin(t*20))*3)}}
 function star(x,y,r,rot){ctx.beginPath();for(let i=0;i<10;i++){const a=rot+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath()}
 function drawShadow(s){const w=Math.sin(s.ph*3)*3;ctx.globalAlpha=s.a*(s.life<2?s.life/2:1);
   const g=ctx.createRadialGradient(s.x,s.y-8,2,s.x,s.y,30);g.addColorStop(0,'#000');g.addColorStop(.7,'#0a0420e0');g.addColorStop(1,'#0a042000');
   ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(s.x-20,s.y+16);
   for(let i=0;i<=4;i++)ctx.lineTo(s.x-20+i*10,s.y+16+(i%2?-6:4)+w);ctx.quadraticCurveTo(s.x+24,s.y-30,s.x,s.y-30);ctx.quadraticCurveTo(s.x-24,s.y-30,s.x-20,s.y+16);ctx.fill();
   ctx.fillStyle='#ff6b8a';ctx.shadowColor='#ff3b6b';ctx.shadowBlur=8;ctx.beginPath();ctx.ellipse(s.x-6,s.y-12,2.5,1.5,0,0,7);ctx.ellipse(s.x+6,s.y-12,2.5,1.5,0,0,7);ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1}
-function drawRealStar(f){const near=dist(f,C)<190,tw=.5+Math.sin(t*4+f.ph)*.5;
+function drawRealStar(f){const near=dist(f,P)<240,tw=.5+Math.sin(t*4+f.ph)*.5;
   ctx.globalAlpha=near?1:.25+tw*.35;ctx.shadowColor='#fff3b0';ctx.shadowBlur=near?18:10;ctx.fillStyle='#fff3b0';star(f.x,f.y-6+Math.sin(t*2+f.ph)*3,near?11:6,t*.6+f.ph);ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1}
-function drawMimic(m){const near=dist(m,C)<190,tw=.5+Math.sin(t*4+m.ph)*.5,y=m.y-6+Math.sin(t*2+m.ph)*3;
+function drawMimic(m){const near=dist(m,P)<240,tw=.5+Math.sin(t*4+m.ph)*.5,y=m.y-6+Math.sin(t*2+m.ph)*3;
   if(m.rev>0){const k=Math.min(1,m.rev/.45);ctx.shadowColor='#ff3b6b';ctx.shadowBlur=20;
     ctx.fillStyle=`rgb(${255-200*k|0},${243-235*k|0},${176-140*k|0})`;star(m.x+rnd(-3,3),y,11+k*16,-t*4);ctx.fill();ctx.shadowBlur=0;return}
   const glitch=Math.sin(t*1.3+m.ph*3)>.93;ctx.globalAlpha=near?1:.25+tw*.35;
@@ -268,35 +269,42 @@ function drawMimic(m){const near=dist(m,C)<190,tw=.5+Math.sin(t*4+m.ph)*.5,y=m.y
 function draw(){
   const sc=scale*dpr,camX=P.x-vw/2/scale,camY=P.y-vh/2/scale,sx=shake?rnd(-4,4):0,sy=shake?rnd(-4,4):0;
   const world=c=>c.setTransform(sc,0,0,sc,(-camX*scale+sx)*dpr,(-camY*scale+sy)*dpr);
-  const hostile=P.curse&&!C.calm;
+  const hos=hostile();
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#1c2440';ctx.fillRect(0,0,vw,vh);world(ctx);
   const L=camX-80,R=camX+vw/scale+80,T=camY-80,B=camY+vh/scale+120,inV=o=>o.x>L&&o.x<R&&o.y>T&&o.y<B;
   ctx.fillStyle='#232c4c';for(let gx=Math.floor(L/90)*90;gx<R;gx+=90)for(let gy=Math.floor(T/90)*90;gy<B;gy+=90)if((gx*7+gy*13)%5===0)ctx.fillRect(gx,gy,30,4);
   for(const f of flowers)if(inV(f)){ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,2.5,0,7);ctx.fill()}
   for(const f of fishes)if(!f.got&&inV(f)){ctx.save();ctx.translate(f.x,f.y+Math.sin(t*3+f.x)*2);ctx.fillStyle='#9ec7e8';ctx.beginPath();ctx.ellipse(0,0,11,6,0,0,7);ctx.fill();
     ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-17,-6);ctx.lineTo(-17,6);ctx.fill();ctx.fillStyle='#1a1733';ctx.fillRect(5,-2,2,2);ctx.restore()}
-  const lit=frags.every(f=>f.got);
-  [...trees.filter(inV).map(o=>({y:o.y,f:()=>tree(o.x,o.y,o.r,o.s)})),{y:HOME.y+30,f:()=>drawHome(HOME.x,HOME.y,lit)},{y:P.y,f:drawPlayer},{y:C.y,f:drawCat}]
+  const lit=frags.every(f=>f.got),vis=cats.filter(inV);
+  [...trees.filter(inV).map(o=>({y:o.y,f:()=>tree(o.x,o.y,o.r,o.s)})),{y:HOME.y+30,f:()=>drawHome(HOME.x,HOME.y,lit)},{y:P.y,f:drawPlayer},...vis.map(c=>({y:c.y,f:()=>drawCat(c)}))]
     .sort((a,b)=>a.y-b.y).forEach(d=>d.f());
-  // 어둠
+  // 어둠: 고양이 백 마리의 작은 빛이 모여 빛 구름이 됨
   fx.setTransform(1,0,0,1,0,0);fx.globalCompositeOperation='source-over';fx.clearRect(0,0,fog.width,fog.height);
-  const away=dist(P,C)>150;fx.fillStyle=away||P.curse?'rgba(4,3,12,.97)':'rgba(6,5,18,.93)';fx.fillRect(0,0,fog.width,fog.height);
+  fx.fillStyle=P.curse?'rgba(4,3,12,.97)':'rgba(6,5,18,.94)';fx.fillRect(0,0,fog.width,fog.height);
   world(fx);fx.globalCompositeOperation='destination-out';
-  const hole=(x,y,r,a)=>{const g=fx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.55,`rgba(0,0,0,${a*.8})`);g.addColorStop(1,'rgba(0,0,0,0)');fx.fillStyle=g;fx.beginPath();fx.arc(x,y,r,0,7);fx.fill()};
-  const lr=hostile?110:170;hole(C.x,C.y-6,lr+Math.sin(t*2)*6+(hiss>0?120*hiss:0),1);hole(P.x,P.y-10,P.curse?95:70,.8);if(lit)hole(HOME.x,HOME.y,200,1);
+  const cr=hos?36:58;for(const c of cats){const r=cr*(.8+c.s*.4);fx.drawImage(HOLE,c.x-r,c.y-6-r,r*2,r*2)}
+  const pr=P.curse?95:80;fx.drawImage(HOLE,P.x-pr,P.y-10-pr,pr*2,pr*2);
+  if(hiss>0){const hr=120+300*(1-hiss/.7);fx.globalAlpha=hiss;fx.drawImage(HOLE,P.x-hr,P.y-hr,hr*2,hr*2);fx.globalAlpha=1}
+  if(lit)fx.drawImage(HOLE,HOME.x-200,HOME.y-200,400,400);
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(fog,0,0);
-  ctx.globalCompositeOperation='lighter';world(ctx);
-  const tint=hostile?'255,107,138':'255,207,138',warm=ctx.createRadialGradient(C.x,C.y,0,C.x,C.y,lr);warm.addColorStop(0,`rgba(${tint},.13)`);warm.addColorStop(1,`rgba(${tint},0)`);
-  ctx.fillStyle=warm;ctx.beginPath();ctx.arc(C.x,C.y,lr,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';
+  ctx.globalCompositeOperation='lighter';world(ctx);const spr=hos?FOE:WARM;
+  for(const c of vis)ctx.drawImage(spr,c.x-50,c.y-56,100,100);
+  ctx.globalCompositeOperation='source-over';
+  // 어둠 속에서도 보이는 백 쌍의 눈
+  if(!purrT)for(const c of vis){if(c.blink>0&&!hos)continue;const hx=c.x+c.dir*(c.mode==='crouch'?15:12)*c.s,hy=c.y-9*c.s;
+    ctx.fillStyle=hos?'rgba(255,107,138,.85)':'rgba(201,242,107,.8)';ctx.beginPath();ctx.arc(hx-3.4*c.s,hy,1.5*c.s,0,7);ctx.arc(hx+3.4*c.s,hy,1.5*c.s,0,7);ctx.fill()}
   for(const f of frags)if(!f.got&&inV(f))drawRealStar(f);
   for(const m of mimics)if(inV(m))drawMimic(m);
-  if(state==='play'){const nf=nearestFrag();if(nf){const a=hostile?Math.atan2(nf.y-C.y,nf.x-C.x):C.look,col=hostile?'255,107,138':'201,242,107';
-    for(let i=0;i<3;i++){const r=60+i*26+((t*40)%26),al=(hostile?.3:.55)-i*.15;ctx.fillStyle=`rgba(${col},${al})`;ctx.beginPath();ctx.arc(C.x+Math.cos(a)*r,C.y-6+Math.sin(a)*r,2.6-i*.5,0,7);ctx.fill()}}}
+  if(state==='play'){const nf=nearestFrag();if(nf){const a=Math.atan2(nf.y-P.y,nf.x-P.x),col=hos?'255,107,138':'201,242,107';
+    for(let i=0;i<4;i++){const r=200+i*28+((t*40)%28),al=(hos?.35:.65)-i*.14;ctx.fillStyle=`rgba(${col},${al})`;ctx.beginPath();ctx.arc(P.x+Math.cos(a)*r,P.y-6+Math.sin(a)*r*.8,3-i*.5,0,7);ctx.fill()}}}
   for(const s of shadows)if(inV(s))drawShadow(s);
-  if(C.mode==='crouch'&&C.aim){ctx.strokeStyle=`rgba(255,107,138,${.25+C.mt*.6})`;ctx.lineWidth=3;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(C.x,C.y);ctx.lineTo(C.aim.x,C.aim.y);ctx.stroke();ctx.setLineDash([])}
+  for(const c of cats)if(c.mode==='crouch'&&c.aim){ctx.strokeStyle=`rgba(255,107,138,${.25+c.mt*.6})`;ctx.lineWidth=3;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(c.aim.x,c.aim.y);ctx.stroke();ctx.setLineDash([])}
   for(const c of claws){ctx.strokeStyle=`rgba(255,107,138,${c.t/.4})`;ctx.lineWidth=3;for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(c.x-12+i*6,c.y-12);ctx.lineTo(c.x+8+i*6,c.y+12);ctx.stroke()}}
-  if(hiss>0){ctx.strokeStyle=`rgba(201,242,107,${hiss})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(C.x,C.y,260*(1-hiss/.6)+20,0,7);ctx.stroke();
-    if(!purrT){ctx.fillStyle='#fff';ctx.font='bold 18px Jua';ctx.fillText('하악!',C.x-18,C.y-34)}}
+  if(hiss>0){ctx.strokeStyle=`rgba(201,242,107,${hiss})`;ctx.lineWidth=5;ctx.beginPath();ctx.arc(P.x,P.y,300*(1-hiss/.7)+20,0,7);ctx.stroke();
+    if(!purrT){ctx.fillStyle='#fff';ctx.font='bold 22px Jua';ctx.fillText('하아아악!!',P.x-48,P.y-48)}}
+  if(purrT>0){ctx.fillStyle='#ffcf8a';ctx.font='14px Jua';for(let i=0;i<cats.length;i+=9){const c=cats[i];if(inV(c))ctx.fillText('골골',c.x+6,c.y-22-(2.6-purrT)*8)}}
+  if(calm>0&&P.curse){ctx.fillStyle='#9ec7e8';ctx.font='13px Jua';for(let i=0;i<cats.length;i+=11){const c=cats[i];if(inV(c))ctx.fillText('냠냠',c.x+6,c.y-20)}}
   if(hurtT>0){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=`rgba(120,0,40,${hurtT*.25})`;ctx.fillRect(0,0,cv.width,cv.height)}
 }
 let last=performance.now();
