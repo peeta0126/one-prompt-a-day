@@ -58,7 +58,7 @@ kbd{background:#ffffff1f;border-radius:6px;padding:1px 7px;font:inherit}
     <div class="over" id="over">
       <div>
         <h2 id="ovT">고양이가 곁에 있어</h2>
-        <p id="ovP">밤하늘에서 떨어진 별 조각 7개를 모아 집으로 돌아가세요. 고양이 100마리가 빛 구름처럼 곁을 지켜요. 백 쌍의 눈은 가장 가까운 별빛을 바라보지만, 별 조각인 척하는 그림자도 있어요. 그림자에게 잡히면, 진짜 별 3개를 모을 때까지 백 마리 모두 나를 적으로 여겨요.</p>
+        <p id="ovP">밤하늘에서 떨어진 별 조각 7개를 모아 집으로 돌아가세요. 고양이 100마리가 빛 구름처럼 곁을 지켜요. 백 쌍의 눈은 가장 가까운 별빛을 바라보지만, 별 조각인 척하는 그림자도 있어요. 그림자에게 잡히면, 진짜 별 3개를 모을 때까지 백 마리 전부가 한꺼번에 덤벼들어요.</p>
         <button id="go">백 마리와 출발하기</button>
       </div>
     </div>
@@ -68,7 +68,7 @@ kbd{background:#ffffff1f;border-radius:6px;padding:1px 7px;font:inherit}
     <div><b>하악!</b><kbd>Space</kbd> 또는 버튼. 백 마리가 한꺼번에 하악질해 넓은 범위의 그림자와 가짜 별을 쫓아내요 (재사용 5초)</div>
     <div><b>빛 구름</b>고양이마다 작은 빛이 있어요. 무리 안의 그림자는 느려지고 밀려나요</div>
     <div><b>가짜 별</b>진짜처럼 반짝이고 고양이 눈도 끌려요. 근처 고양이들이 털을 곤두세우면 가짜예요</div>
-    <div class="bad"><b>그림자 묻음</b>백 마리가 붉은 눈으로 둘러싸고, 한두 마리씩 웅크렸다 덤벼들어요. 조준선을 보고 피하세요. 진짜 별 3개로 정화</div>
+    <div class="bad"><b>그림자 묻음</b>백 마리가 붉은 눈으로 둘러싸고, 전부 한꺼번에 웅크렸다가 과녁을 향해 일제히 덤벼요. 과녁은 고정! 웅크린 사이 고리 밖으로 빠져나가세요. 진짜 별 3개로 정화</div>
     <div><b>생선</b>평소엔 하트 하나 회복. 그림자가 묻었을 땐 백 마리를 잠시 진정시켜요</div>
   </div>
 </div>
@@ -90,7 +90,7 @@ function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=stage.clientWidt
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 
 const rnd=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-let trees,frags,fishes,shadows,mimics,flowers,cats,P,keys={},state='menu',t=0,hiss=0,hissCd=0,saved=false,msgT=0,spawnT=0,shake=0,joy=null,hurtT=0,purrT=0,claws=[],calm=0,atkT=0;
+let trees,frags,fishes,shadows,mimics,flowers,cats,P,keys={},state='menu',t=0,hiss=0,hissCd=0,saved=false,msgT=0,spawnT=0,shake=0,joy=null,hurtT=0,purrT=0,claws=[],calm=0,atkT=0,wave={phase:'idle',t:0,aim:null};
 
 function farFrom(list,min,x,y){return list.every(o=>Math.hypot(o.x-x,o.y-y)>min)}
 function spot(min,extra=[]){for(let i=0;i<500;i++){const x=rnd(120,W-120),y=rnd(120,H-120);
@@ -109,7 +109,7 @@ function init(){
   for(let i=0;i<4;i++)addMimic(0);
   shadows=[];claws=[];
   P={x:HOME.x,y:HOME.y+80,hp:MAXHP,dir:1,step:0,curse:0};makeCats();
-  hiss=0;hissCd=0;saved=false;t=0;spawnT=2;hurtT=0;purrT=0;calm=0;atkT=1.5;updHud();
+  hiss=0;hissCd=0;saved=false;t=0;spawnT=2;hurtT=0;purrT=0;calm=0;atkT=1.5;wave={phase:'idle',t:0,aim:null};updHud();
 }
 function say(s,d=2.6){$('msg').textContent=s;$('msg').classList.add('on');msgT=d}
 function updHud(){$('hp').textContent='♥'.repeat(Math.max(0,P.hp))+'♡'.repeat(Math.max(0,MAXHP-P.hp));
@@ -143,23 +143,27 @@ function nearestFrag(){const real=frags.filter(f=>!f.got);if(!real.length)return
   let b=null,d=1e9;for(const f of real.concat(mimics.filter(m=>!m.rev))){const k=dist(f,P);if(k<d){d=k;b=f}}return b}
 const nearCat=(o,r)=>{for(const c of cats)if(Math.abs(c.x-o.x)<r&&Math.abs(c.y-o.y)<r&&Math.hypot(c.x-o.x,c.y-o.y)<r)return true;return false};
 
-function curse(){const first=!P.curse;P.curse=CLEANSE;calm=0;atkT=1.4;for(const c of cats)c.mode='f';updHud();
+function curse(){const first=!P.curse;P.curse=CLEANSE;calm=0;atkT=2.2;wave={phase:'idle',t:0,aim:null};for(const c of cats)c.mode='f';updHud();
   say(first?'그림자가 몸에 묻었어요! 백 마리가 나를 못 알아봐요… 진짜 별 3개!':'그림자가 더 짙게 묻었어요. 다시 진짜 별 3개!',3.4)}
 function cleanse(){P.curse=0;for(const c of cats)c.mode='f';purrT=2.6;hiss=.7;updHud();say('별빛에 그림자가 씻겼어요. 백 마리가 한꺼번에 몸을 비벼요.',3.2)}
 
 function updateCats(dt,nf){
-  const hos=hostile();let busy=0;
+  const hos=hostile();
+  // 일제 공격: 백 마리 전체가 함께 웅크렸다가 과녁(고정)을 향해 동시에 덤빈다
+  if(!hos&&wave.phase!=='idle'){wave.phase='idle';for(const c of cats)c.mode='f'}
+  if(hos){wave.t+=dt;
+    if(wave.phase==='idle'){atkT-=dt;if(atkT<=0){wave={phase:'crouch',t:0,aim:{x:P.x,y:P.y}};for(const c of cats){c.mode='crouch';c.mt=0}
+        say('백 마리가 일제히 웅크렸어요!! 과녁에서 벗어나 고리 밖으로!',1.6)}}
+    else if(wave.phase==='crouch'&&wave.t>1.2){wave.phase='pounce';wave.t=0;
+      for(const c of cats){const d=dist(c,wave.aim)||1,sp=Math.min(620,d/.3+120);c.vx=(wave.aim.x-c.x)/d*sp;c.vy=(wave.aim.y-c.y)/d*sp;c.mode='pounce';c.mt=0;c.hit=false}}
+    else if(wave.phase==='pounce'&&wave.t>.38){wave.phase='idle';atkT=rnd(2.8,3.8);for(const c of cats)c.mode='f'}}
   for(const c of cats){c.tail+=dt*(hos?11:4);if(Math.random()<dt*.3)c.blink=.15;c.blink=Math.max(0,c.blink-dt);c.alert=Math.max(0,c.alert-dt*2);
-    if(c.mode==='crouch'){busy++;c.mt+=dt;c.aim.x+=(P.x-c.aim.x)*dt*1.5;c.aim.y+=(P.y-c.aim.y)*dt*1.5;c.dir=Math.sign(P.x-c.x)||c.dir;
-      if(c.mt>.75){const d=dist(c,c.aim)||1;c.vx=(c.aim.x-c.x)/d*560;c.vy=(c.aim.y-c.y)/d*560;c.mode='pounce';c.mt=0;c.hit=false}}
-    else if(c.mode==='pounce'){busy++;c.mt+=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.dir=Math.sign(c.vx)||c.dir;
-      if(!c.hit&&dist(c,P)<24&&hurtT<=0){c.hit=true;claws.push({x:P.x,y:P.y-8,t:.4});hurt('cat')}
-      if(c.mt>.3)c.mode='f'}
-    else{const ang=c.a+t*c.w,rr=hos?100+c.r*.55:c.r,tx=P.x+Math.cos(ang)*rr,ty=P.y+10+Math.sin(ang)*rr*.65,dx=tx-c.x,dy=ty-c.y,d=Math.hypot(dx,dy);
+    if(c.mode==='crouch'){c.mt+=dt;c.x+=rnd(-.6,.6);c.dir=Math.sign(wave.aim.x-c.x)||c.dir}
+    else if(c.mode==='pounce'){c.mt+=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.dir=Math.sign(c.vx)||c.dir;
+      if(!c.hit&&Math.abs(c.x-P.x)<24&&Math.abs(c.y-P.y)<24&&dist(c,P)<22&&hurtT<=0){c.hit=true;claws.push({x:P.x,y:P.y-8,t:.4});hurt('cat')}}
+    else{const ang=c.a+t*c.w,rr=hos?70+c.r*.4:c.r,tx=P.x+Math.cos(ang)*rr,ty=P.y+10+Math.sin(ang)*rr*.65,dx=tx-c.x,dy=ty-c.y,d=Math.hypot(dx,dy);
       if(d>700){c.x=tx;c.y=ty}else if(d>4){const sp=Math.min(d*c.lag,hos?210:300);c.x+=dx/d*sp*dt;c.y+=dy/d*sp*dt;if(Math.abs(dx)>6)c.dir=Math.sign(dx)}}
     c.look=hos?Math.atan2(P.y-c.y,P.x-c.x):nf?Math.atan2(nf.y-c.y,nf.x-c.x):0}
-  if(hos){atkT-=dt;if(atkT<=0&&busy<2){const near=cats.filter(c=>c.mode==='f'&&dist(c,P)<240);
-    if(near.length){const c=near[Math.random()*near.length|0];c.mode='crouch';c.mt=0;c.aim={x:P.x,y:P.y}}atkT=rnd(.9,1.6)}}
 }
 
 function update(dt){
@@ -178,7 +182,7 @@ function update(dt){
     else if(n<7&&n%2===1){addMimic(500);say(`별 조각을 주웠어요! (${n}/7) …어딘가에서 그림자가 별 흉내를 내기 시작했어요.`,3.2)}
     else say(n<7?`별 조각을 주웠어요! (${n}/7) 백 쌍의 눈이 다음 별빛을 봐요.`:'별 조각을 모두 모았어요! 백 마리가 집 쪽을 바라봐요.',3);updHud()}
   for(const f of fishes)if(!f.got&&dist(f,P)<30){f.got=true;
-    if(P.curse){calm=6;for(const c of cats)if(c.mode==='crouch')c.mode='f';say('생선을 던져주자 백 마리가 우르르 몰려가 얌전해졌어요. (6초)',2.6)}
+    if(P.curse){calm=6;atkT=Math.max(atkT,1.5);say('생선을 던져주자 백 마리가 우르르 몰려가 얌전해졌어요. (6초)',2.6)}
     else{purrT=2.2;if(P.hp<MAXHP){P.hp++;say('생선을 나눠주니 골골골골… 백 마리 골골송에 마음이 따뜻해져요. ♥+1')}else say('생선을 나눠주니 골골골골… 백 마리가 무척 행복해해요.')}updHud()}
   if(frags.every(f=>f.got)&&dist(P,HOME)<60){state='win';end(true);return}
   // 그림자
@@ -299,7 +303,11 @@ function draw(){
   if(state==='play'){const nf=nearestFrag();if(nf){const a=Math.atan2(nf.y-P.y,nf.x-P.x),col=hos?'255,107,138':'201,242,107';
     for(let i=0;i<4;i++){const r=200+i*28+((t*40)%28),al=(hos?.35:.65)-i*.14;ctx.fillStyle=`rgba(${col},${al})`;ctx.beginPath();ctx.arc(P.x+Math.cos(a)*r,P.y-6+Math.sin(a)*r*.8,3-i*.5,0,7);ctx.fill()}}}
   for(const s of shadows)if(inV(s))drawShadow(s);
-  for(const c of cats)if(c.mode==='crouch'&&c.aim){ctx.strokeStyle=`rgba(255,107,138,${.25+c.mt*.6})`;ctx.lineWidth=3;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(c.aim.x,c.aim.y);ctx.stroke();ctx.setLineDash([])}
+  if(wave.phase==='crouch'&&wave.aim){const k=Math.min(1,wave.t/1.2),a=wave.aim;
+    ctx.strokeStyle=`rgba(255,107,138,${.4+k*.5})`;ctx.lineWidth=3;ctx.setLineDash([8,8]);ctx.lineDashOffset=-t*40;
+    ctx.beginPath();ctx.arc(a.x,a.y,70-k*40,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.lineWidth=2;ctx.beginPath();ctx.arc(a.x,a.y,10,0,7);ctx.moveTo(a.x-22,a.y);ctx.lineTo(a.x+22,a.y);ctx.moveTo(a.x,a.y-22);ctx.lineTo(a.x,a.y+22);ctx.stroke();
+    ctx.fillStyle=`rgba(255,107,138,${.08+k*.12})`;ctx.beginPath();ctx.arc(a.x,a.y,70-k*40,0,7);ctx.fill()}
   for(const c of claws){ctx.strokeStyle=`rgba(255,107,138,${c.t/.4})`;ctx.lineWidth=3;for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(c.x-12+i*6,c.y-12);ctx.lineTo(c.x+8+i*6,c.y+12);ctx.stroke()}}
   if(hiss>0){ctx.strokeStyle=`rgba(201,242,107,${hiss})`;ctx.lineWidth=5;ctx.beginPath();ctx.arc(P.x,P.y,300*(1-hiss/.7)+20,0,7);ctx.stroke();
     if(!purrT){ctx.fillStyle='#fff';ctx.font='bold 22px Jua';ctx.fillText('하아아악!!',P.x-48,P.y-48)}}
